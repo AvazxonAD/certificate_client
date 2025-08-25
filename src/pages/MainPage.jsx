@@ -1,170 +1,86 @@
-import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui'
-import { Layout } from '@/components/layout'
-import { Plus, FileText, Award, Calendar, Users, Settings } from 'lucide-react'
+import { useTranslation } from "react-i18next";
+import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui";
+import { Layout } from "@/components/layout";
+import { FileText, Award, XCircle } from "lucide-react";
 
 export function MainPage() {
-  const stats = [
+  const { t } = useTranslation();
+
+  const certificateCards = [
     {
-      title: 'Jami Sertifikatlar',
-      value: '12',
-      description: 'Bu oyda 2 ta yangi',
+      titleKey: "main.totalCertificates",
+      value: "25",
       icon: FileText,
+      color: "text-blue-600",
+      bgColor: "bg-blue-50",
+      borderColor: "border-blue-200",
     },
     {
-      title: 'Faol Sertifikatlar',
-      value: '10',
-      description: '2 tasi tez orada tugaydi',
+      titleKey: "main.activeCertificates",
+      value: "18",
       icon: Award,
+      color: "text-green-600",
+      bgColor: "bg-green-50",
+      borderColor: "border-green-200",
     },
     {
-      title: 'Muddati O\'tgan',
-      value: '2',
-      description: 'Yangilash kerak',
-      icon: Calendar,
+      titleKey: "main.expiredCertificates",
+      value: "7",
+      icon: XCircle,
+      color: "text-red-600",
+      bgColor: "bg-red-50",
+      borderColor: "border-red-200",
     },
-    {
-      title: 'Foydalanuvchilar',
-      value: '25',
-      description: '5 ta yangi',
-      icon: Users,
-    },
-  ]
+  ];
 
-  const recentActivities = [
-    {
-      id: '1',
-      title: 'AWS Solutions Architect sertifikati qo\'shildi',
-      user: 'Ahmad Karimov',
-      time: '2 soat oldin',
-      type: 'create',
-    },
-    {
-      id: '2',
-      title: 'React Developer sertifikati tasdiqlandi',
-      user: 'Laylo Tosheva',
-      time: '4 soat oldin',
-      type: 'approve',
-    },
-    {
-      id: '3',
-      title: 'Loyiha Boshqaruv sertifikatining muddati tugadi',
-      user: 'Sardor Nabiev',
-      time: '1 kun oldin',
-      type: 'expire',
-    },
-  ]
+  const handleCardClick = (type) => {
+    console.log(`${type} bosildi`);
+    // Bu yerda har bir card uchun alohida funksiya yoziladi
+  };
 
-  const getActivityIcon = (type) => {
-    switch (type) {
-      case 'create': return <Plus className="w-4 h-4 text-green-600" />
-      case 'approve': return <Award className="w-4 h-4 text-blue-600" />
-      case 'expire': return <Calendar className="w-4 h-4 text-red-600" />
-      default: return <FileText className="w-4 h-4 text-gray-600" />
-    }
-  }
 
   return (
     <Layout>
       <div className="space-y-8">
         {/* Header */}
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900">Bosh Sahifa</h1>
-            <p className="text-gray-600 mt-1">Sertifikat tizimi boshqaruv paneli</p>
-          </div>
-          <div className="flex space-x-3">
-            <Button variant="outline">
-              <Settings className="w-4 h-4 mr-2" />
-              Sozlamalar
-            </Button>
-            <Button>
-              <Plus className="w-4 h-4 mr-2" />
-              Yangi Sertifikat
-            </Button>
-          </div>
+        <div className="text-center">
+          <h1 className="text-4xl font-bold text-gray-900 mb-8">{t("main.systemTitle")}</h1>
         </div>
 
-        {/* Statistics */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {stats.map((stat) => (
-            <Card key={stat.title} className="hover:shadow-md transition-shadow">
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">
-                  {stat.title}
-                </CardTitle>
-                <stat.icon className="h-5 w-5 text-gray-600" />
+        {/* Certificate Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          {certificateCards.map((card, index) => (
+            <Card
+              key={index}
+              className={`hover:shadow-lg transition-all duration-300 cursor-pointer transform hover:-translate-y-1 ${card.bgColor} ${card.borderColor} border-2`}
+              onClick={() => handleCardClick(card.title)}
+            >
+              <CardHeader className="text-center pb-4">
+                <div className="flex justify-center mb-4">
+                  <div className={`p-4 rounded-full ${card.bgColor} ${card.borderColor} border-2`}>
+                    <card.icon className={`h-8 w-8 ${card.color}`} />
+                  </div>
+                </div>
+                <CardTitle className="text-xl font-bold text-gray-800">{t(card.titleKey)}</CardTitle>
               </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold">{stat.value}</div>
-                <p className="text-xs text-gray-600">{stat.description}</p>
+              <CardContent className="text-center">
+                <div className={`text-5xl font-bold mb-2 ${card.color}`}>{card.value}</div>
+                <Button
+                  className={`w-full mt-4 ${card.color.replace("text-", "bg-").replace("-600", "-500")} hover:${card.color
+                    .replace("text-", "bg-")
+                    .replace("-600", "-600")} text-white border-0`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleCardClick(card.title);
+                  }}
+                >
+                  {t("main.viewDetails")}
+                </Button>
               </CardContent>
             </Card>
           ))}
         </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Recent Activities */}
-          <Card>
-            <CardHeader>
-              <CardTitle>So'nggi Faollik</CardTitle>
-              <CardDescription>
-                Tizimda so'nggi o'zgarishlar
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                {recentActivities.map((activity) => (
-                  <div
-                    key={activity.id}
-                    className="flex items-start space-x-3 p-3 border rounded-lg hover:bg-gray-50 transition-colors"
-                  >
-                    <div className="flex-shrink-0 mt-1">
-                      {getActivityIcon(activity.type)}
-                    </div>
-                    <div className="flex-1 space-y-1">
-                      <p className="text-sm font-medium">{activity.title}</p>
-                      <p className="text-sm text-gray-600">{activity.user}</p>
-                      <p className="text-xs text-gray-500">{activity.time}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Quick Actions */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Tez Amallar</CardTitle>
-              <CardDescription>
-                Ko'p ishlatiladigan funksiyalar
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <Button className="w-full justify-start" variant="outline">
-                <Plus className="w-4 h-4 mr-2" />
-                Yangi Sertifikat Qo'shish
-              </Button>
-              <Button className="w-full justify-start" variant="outline">
-                <Users className="w-4 h-4 mr-2" />
-                Foydalanuvchilarni Boshqarish
-              </Button>
-              <Button className="w-full justify-start" variant="outline">
-                <FileText className="w-4 h-4 mr-2" />
-                Sertifikatlar Ro'yxati
-              </Button>
-              <Button className="w-full justify-start" variant="outline">
-                <Award className="w-4 h-4 mr-2" />
-                Tasdiqlash Kutayotganlar
-              </Button>
-              <Button className="w-full justify-start" variant="outline">
-                <Calendar className="w-4 h-4 mr-2" />
-                Muddati Tugaydigan Sertifikatlar
-              </Button>
-            </CardContent>
-          </Card>
-        </div>
       </div>
     </Layout>
-  )
+  );
 }

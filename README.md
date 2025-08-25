@@ -1,6 +1,6 @@
-# Sertifikat Boshqaruvchisi Kliyenti
+# Ma'lumotnoma Boshqaruvchisi Kliyenti
 
-Sertifikat boshqaruvi uchun zamonaviy React + JavaScript ilovasi.
+Ma'lumotnoma boshqaruvi uchun zamonaviy React + JavaScript ilovasi.
 
 ## Xususiyatlar
 
@@ -81,4 +81,4 @@ src/
 - **Bosh Sahifa** - Landing page va xususiyatlar
 - **Kirish** - Foydalanuvchi autentifikatsiyasi
 - **Ro'yxatdan O'tish** - Yangi hisob yaratish
-- **Boshqaruv Paneli** - Sertifikatlarni boshqarish interfeysi
+- **Boshqaruv Paneli** - Ma'lumotnomalarni boshqarish interfeysi

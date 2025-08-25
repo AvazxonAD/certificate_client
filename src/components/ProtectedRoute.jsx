@@ -1,9 +1,9 @@
-import { useAuth } from '@/contexts/AuthContext'
-import { Navigate } from 'react-router-dom'
-import { ROUTES } from '@/constants'
+import { useAuth } from "@/contexts/AuthContext";
+import { Navigate } from "react-router-dom";
+import { ROUTES } from "@/constants";
 
 export function ProtectedRoute({ children }) {
-  const { isAuthenticated, isLoading } = useAuth()
+  const { isAuthenticated, isLoading } = useAuth();
 
   if (isLoading) {
     return (
@@ -13,12 +13,12 @@ export function ProtectedRoute({ children }) {
           <p className="mt-2 text-gray-600">Yuklanmoqda...</p>
         </div>
       </div>
-    )
+    );
   }
 
   if (!isAuthenticated) {
-    return <Navigate to={ROUTES.LOGIN} replace />
+    return <Navigate to={ROUTES.LOGIN} replace />;
   }
 
-  return children
+  return children;
 }

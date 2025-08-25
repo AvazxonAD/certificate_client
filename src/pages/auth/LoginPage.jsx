@@ -1,110 +1,82 @@
-import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { Button, Input, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui'
-import { useAuth } from '@/contexts/AuthContext'
-import { ROUTES } from '@/constants'
-import { LogIn } from 'lucide-react'
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { Button, Input, Card, CardContent, CardDescription, CardHeader, CardTitle, PasswordInput } from "@/components/ui";
+import { useAuth } from "@/contexts/AuthContext";
+import { useAlert } from "@/contexts/AlertContext";
+import { ROUTES } from "@/constants";
+import { LogIn } from "lucide-react";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 export function LoginPage() {
-  const navigate = useNavigate()
-  const { login } = useAuth()
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const { login } = useAuth();
+  const { showSuccess, showError } = useAlert();
   const [formData, setFormData] = useState({
-    username: '',
-    password: '',
-  })
-  const [isLoading, setIsLoading] = useState(false)
-  const [error, setError] = useState('')
+    username: "",
+    password: "",
+  });
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async (e) => {
-    e.preventDefault()
-    setIsLoading(true)
-    setError('')
+    e.preventDefault();
+    setIsLoading(true);
 
     try {
-      const result = await login(formData.username, formData.password)
+      const result = await login(formData.username, formData.password);
+      console.log(result);
       if (result.success) {
-        navigate(ROUTES.MAIN)
+        showSuccess(t("auth.loginSuccess"));
+        setTimeout(() => {
+          navigate(ROUTES.MAIN);
+        }, 1000); // Alert ko'rsatilgandan keyin navigate qilish
       } else {
-        setError(result.error)
+        showError(result.message || t("auth.loginError"));
       }
     } catch (error) {
-      setError('Tizimda xatolik yuz berdi')
+      showError(t("auth.systemError"));
     } finally {
-      setIsLoading(false)
+      setIsLoading(false);
     }
-  }
+  };
 
   const handleChange = (e) => {
-    const { name, value } = e.target
-    setFormData(prev => ({ ...prev, [name]: value }))
-    if (error) setError('')
-  }
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
 
   return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full space-y-8">
         <div className="text-center">
+          <div className="flex justify-end mb-4">
+            <LanguageSwitcher />
+          </div>
           <LogIn className="mx-auto h-12 w-12 text-primary-600" />
-          <h2 className="mt-6 text-3xl font-bold text-gray-900">
-            Tizimga Kirish
-          </h2>
-          <p className="mt-2 text-sm text-gray-600">
-            Sertifikat boshqaruv tizimi
-          </p>
+          <h2 className="mt-6 text-3xl font-bold text-gray-900">{t("auth.login")}</h2>
+          <p className="mt-2 text-sm text-gray-600">{t("auth.systemTitle")}</p>
         </div>
-        
+
         <Card>
           <CardHeader className="text-center">
-            <CardTitle className="text-xl">Kirish Ma'lumotlari</CardTitle>
-            <CardDescription>
-              Foydalanuvchi nomi va parolingizni kiriting
-            </CardDescription>
+            <CardTitle className="text-xl">{t("auth.loginInfo")}</CardTitle>
+            <CardDescription>{t("auth.loginDescription")}</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-4">
-              {error && (
-                <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded">
-                  {error}
-                </div>
-              )}
-              
-              <div className="bg-blue-50 border border-blue-200 text-blue-700 px-4 py-3 rounded text-sm">
-                <p><strong>Test uchun:</strong></p>
-                <p>Foydalanuvchi: <code>admin</code></p>
-                <p>Parol: <code>123</code></p>
-              </div>
-              
-              <Input
-                label="Foydalanuvchi Nomi"
-                name="username"
-                value={formData.username}
-                onChange={handleChange}
-                placeholder="admin"
-                required
-              />
-              
-              <Input
-                label="Parol"
-                type="password"
-                name="password"
-                value={formData.password}
-                onChange={handleChange}
-                placeholder="123"
-                required
-              />
-              
-              <Button
-                type="submit"
-                className="w-full"
-                isLoading={isLoading}
-              >
+              <Input label={t("auth.username")} name="username" value={formData.username} onChange={handleChange} placeholder="username" required />
+
+              <PasswordInput label={t("auth.password")} name="password" value={formData.password} onChange={handleChange} placeholder="password" required />
+
+              <Button type="submit" className="w-full" isLoading={isLoading}>
                 <LogIn className="w-4 h-4 mr-2" />
-                Kirish
+                {t("auth.loginButton")}
               </Button>
             </form>
           </CardContent>
         </Card>
       </div>
     </div>
-  )
+  );
 }

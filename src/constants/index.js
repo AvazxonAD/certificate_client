@@ -1,8 +1,9 @@
-export const APP_NAME = 'Sertifikat Boshqaruvchisi'
+export const APP_NAME = 'Ma\'lumotnoma Boshqaruvchisi'
 
 export const ROUTES = {
   LOGIN: '/kirish',
   MAIN: '/',
+  STAFF_SEARCH: '/xodim-qidirish',
 }
 
 export const API_ENDPOINTS = {
@@ -12,16 +13,26 @@ export const API_ENDPOINTS = {
     REFRESH: '/auth/refresh',
     LOGOUT: '/auth/logout',
   },
-  CERTIFICATES: {
-    LIST: '/certificates',
-    CREATE: '/certificates',
-    UPDATE: (id) => `/certificates/${id}`,
-    DELETE: (id) => `/certificates/${id}`,
-    DOWNLOAD: (id) => `/certificates/${id}/download`,
+  REFERENCES: {
+    LIST: '/references',
+    CREATE: '/references',
+    UPDATE: (id) => `/references/${id}`,
+    DELETE: (id) => `/references/${id}`,
+    DOWNLOAD: (id) => `/references/${id}/download`,
   },
   USER: {
     PROFILE: '/user/profile',
     UPDATE_PROFILE: '/user/profile',
+  },
+  STAFF: {
+    BY_PNFL: '/staff/by-pnfl',
+  },
+  SALARY: {
+    BY_PNFL: '/salary/by-pnfl',
+  },
+  CREDIT: {
+    HISTORY_BY_PNFL: '/credit/by-pnfl/history',
+    FORMULA: '/credit/by-pnfl/formula',
   },
 }
 

@@ -1,7 +1,8 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import { AuthProvider, useAuth } from '@/contexts/AuthContext'
+import { AlertProvider } from '@/contexts/AlertContext'
 import { ProtectedRoute } from '@/components/ProtectedRoute'
-import { MainPage, LoginPage } from '@/pages'
+import { MainPage, LoginPage, StaffSearchPage } from '@/pages'
 import { ROUTES } from '@/constants'
 import '@/styles/globals.css'
 
@@ -23,6 +24,14 @@ function AppRoutes() {
         } 
       />
       <Route 
+        path={ROUTES.STAFF_SEARCH} 
+        element={
+          <ProtectedRoute>
+            <StaffSearchPage />
+          </ProtectedRoute>
+        } 
+      />
+      <Route 
         path="*" 
         element={<Navigate to={isAuthenticated ? ROUTES.MAIN : ROUTES.LOGIN} replace />} 
       />
@@ -33,9 +42,11 @@ function AppRoutes() {
 function App() {
   return (
     <AuthProvider>
-      <Router>
-        <AppRoutes />
-      </Router>
+      <AlertProvider>
+        <Router>
+          <AppRoutes />
+        </Router>
+      </AlertProvider>
     </AuthProvider>
   )
 }

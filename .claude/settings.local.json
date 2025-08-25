@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(/D:\\projects\\gvardiya\\client/**)",
+      "Read(/D:\\projects\\gvardiya\\client\\src\\pages/**)",
+      "Read(/D:\\projects\\gvardiya\\client\\src\\Redux/**)",
+      "Read(/D:\\projects\\gvardiya\\client\\src\\Redux/**)",
+      "Read(/D:\\projects\\gvardiya\\client\\src/**)",
+      "Read(/D:\\projects\\gvardiya\\client\\src/**)",
+      "Read(/D:\\projects\\gvardiya\\client\\src/**)",
+      "Read(/D:\\projects\\gvardiya\\client\\src\\pages/**)",
+      "Read(/D:\\projects\\gvardiya\\client\\src/**)",
+      "Read(/D:\\projects\\gvardiya\\client\\src/**)",
+      "Read(/D:\\d D:\\projects\\certificate/**)",
+      "Bash(npm install:*)",
+      "Bash(npm start)",
+      "Bash(npm run dev:*)",
+      "Bash(for file in *.json)",
+      "Bash(do echo \"=== Checking $file ===\")",
+      "Bash(done)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
